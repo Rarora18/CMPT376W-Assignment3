@@ -72,13 +72,9 @@ The sample file is [data/sample_logs.csv](data/sample_logs.csv). It contains six
 
 ## How to read the result
 
-LogLens prints one line:
+LogLens prints one line. The word after `matching` is the level you requested, or `ALL` when you omit `--level`. The final number is how many records matched. On the sample file, `--level ERROR` prints `Records matching ERROR: 2`. A command with no `--level` prints `Records matching ALL: 6`.
 
-```text
-Records matching LEVEL: N
-```
-
-`LEVEL` is the value passed to `--level`, or `ALL` when `--level` is omitted. `N` is the number of matching records. The line is a count. It is not an explanation of a failure in the system that produced the log.
+That line is a count. It is not an explanation of a failure in the system that produced the log.
 
 ## If you need help
 

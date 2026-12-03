@@ -58,7 +58,7 @@ Use whichever command reports Python 3.10 or newer in the steps below. The examp
 
 The sample file `data/sample_logs.csv` has six records: two `INFO`, two `WARN`, and two `ERROR`.
 
-Count the error records:
+Count the `ERROR` records:
 
 ```bash
 python loglens.py --file data/sample_logs.csv --level ERROR
