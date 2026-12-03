@@ -11,6 +11,7 @@ Downloading the repository needs a network connection. The count itself does not
 You need:
 
 - Python 3.10 or newer.
+- Git, if you plan to clone the repository. The ZIP method does not need it.
 - This repository on your computer.
 - A CSV file whose header contains `timestamp`, `level`, and `message`.
 
@@ -29,7 +30,7 @@ cd CMPT376W-Assignment3
 
 ### Download a ZIP file
 
-1. Open [this repository](https://github.com/Rarora18/CMPT376W-Assignment3) on GitHub.
+1. Open [the LogLens repository on GitHub](https://github.com/Rarora18/CMPT376W-Assignment3).
 2. Select **Code**, then **Download ZIP**.
 3. Extract the archive.
 4. Open a terminal and change to the extracted folder. The folder contains `loglens.py`.
@@ -52,7 +53,7 @@ python3 --version
 py --version
 ```
 
-Use whichever command reports Python 3.10 or newer in the steps below. The examples use `python`. The launcher name is not the same on every computer. The rest of this procedure is the same after you choose the command that works.
+Use whichever command reports Python 3.10 or newer. The examples use `python`; replace it with your command if it differs.
 
 ## 3. Run the sample
 
@@ -103,11 +104,11 @@ The header must include `timestamp`, `level`, and `message`. LogLens does not ac
 
 ## 5. Fix common problems
 
-Match the message in the terminal to one case below.
+When LogLens rejects a command, it prints a usage line first. The error is on the line after it. Match that error to one case below.
 
 ### The shell cannot find `python`
 
-Try `python3` or `py`, as described in [Check Python](#2-check-python). A missing log file is not a reason to reinstall Python.
+Try `python3` or `py`, as described in [Check Python](#2-check-python).
 
 ### `error: File not found:`
 
