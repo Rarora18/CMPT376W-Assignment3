@@ -1,27 +1,87 @@
-# LogLens - find all your log problems fast
+# LogLens
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a command-line Python script that counts records in a CSV log file. It can count every record, or only the records at one log level. It reads the file on your computer. It does not change the file, upload it, or store it anywhere else, and it does not diagnose the events the log describes.
 
-## Requirements and things
+This guide is for undergraduate computing students and new technical interns who have used a terminal and a CSV file, and who have not used LogLens before. Download steps, the Python check, and common errors are in the [installation guide](docs/INSTALL.md).
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+## Requirements
 
-## Get started
+- Python 3.10 or newer. LogLens uses the Python standard library only. You do not need `pip` or a third-party package.
+- A CSV file whose header contains `timestamp`, `level`, and `message`.
+- Uppercase level values when you filter: `INFO`, `WARN`, or `ERROR`.
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+The examples below use `python`. If that command is missing, use `python3` or `py` instead.
 
-## Using the program
+## Get the project
 
-Run the following command after you have found the correct folder:
+1. Clone this repository, or download it as a ZIP file. Both procedures are in the installation guide under [Get the repository](docs/INSTALL.md#1-get-the-repository).
+2. Open a terminal in the repository root. That folder contains `loglens.py`.
+3. Run every command in this guide from the repository root.
 
-`loglens --input mylog.csv --severity error`
+## Run LogLens
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+Count the `ERROR` records in the included sample:
 
-## Input format
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+Expected output:
 
-## Questions
+```text
+Records matching ERROR: 2
+```
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+Count every record by omitting `--level`:
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+List the accepted options:
+
+```bash
+python loglens.py --help
+```
+
+## Command reference
+
+| Argument | Required | Purpose |
+| --- | --- | --- |
+| `--file` | Yes | Path to the CSV log file. |
+| `--level` | No | Count only `INFO`, `WARN`, or `ERROR`. Omit it to count all records. |
+| `--help` | No | Print the valid command-line options. |
+
+To count a different file, keep `--file` and replace `data/sample_logs.csv` with that file's path.
+
+## Input file
+
+The header row must contain these names, spelled exactly as shown:
+
+- `timestamp`
+- `level`
+- `message`
+
+The sample file is [data/sample_logs.csv](data/sample_logs.csv). It contains six records: two `INFO`, two `WARN`, and two `ERROR`. Other columns may be present. LogLens still requires the three names above. It does not rename columns or correct level values.
+
+## How to read the result
+
+LogLens prints one line:
+
+```text
+Records matching LEVEL: N
+```
+
+`LEVEL` is the value passed to `--level`, or `ALL` when `--level` is omitted. `N` is the number of matching records. The line is a count. It is not an explanation of a failure in the system that produced the log.
+
+## If you need help
+
+Start with the [installation guide](docs/INSTALL.md) when a command fails.
+
+If you ask for help in a public place, include the command you ran, the exact text LogLens printed, and a short example you wrote yourself. Do not post a private or sensitive log. Remove names, account details, and other confidential text from any sample you share.

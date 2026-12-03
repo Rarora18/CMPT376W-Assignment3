@@ -1,31 +1,144 @@
-# How to install LogLens and use it
+# Install and run LogLens
 
-These instructions are for everyone. They should work the same way on every machine, so read through them and do what they say.
+LogLens is a command-line Python script that counts records in a CSV log file. It reads a file on your computer and prints a count. It does not change the file, upload it, or diagnose the events in the log.
 
-## Things you need
+These steps are for undergraduate computing students and new technical interns who have used a terminal and a CSV file, and who are running LogLens for the first time. The shorter [project overview](../README.md) uses the same commands, column names, and level values as this page.
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
-* A file containing logs from your computer or a work system.
+Downloading the repository needs a network connection. The count itself does not. LogLens does not send the CSV anywhere.
 
-## Getting the program
+## Before you start
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
+You need:
 
-Run this command:
+- Python 3.10 or newer.
+- This repository on your computer.
+- A CSV file whose header contains `timestamp`, `level`, and `message`.
 
-pip install loglens
+LogLens uses only the Python standard library, so there is no package to install.
 
-Then move on to the next step.
+## 1. Get the repository
 
-## Running a check
+Use either method. When you finish, the terminal's current directory must be the repository root: the folder that contains `loglens.py`, `data`, and `docs`.
 
-First, take a CSV file from your logging system and put it in the project directory. It needs the columns `date`, `severity`, and `details` or the tool might fail. Running it is easy:
+### Clone with Git
 
-python loglens.py data/sample_logs.csv
+```bash
+git clone https://github.com/Rarora18/CMPT376W-Assignment3.git
+cd CMPT376W-Assignment3
+```
 
-For your own files, type `python loglens.py --file /Users/alex/Desktop/system-log.csv --level error`. This will print results when the analysis is over. You can find the example data in the project somewhere.
+### Download a ZIP file
 
-## Problems and fixes
+1. Open [this repository](https://github.com/Rarora18/CMPT376W-Assignment3) on GitHub.
+2. Select **Code**, then **Download ZIP**.
+3. Extract the archive.
+4. Open a terminal and change to the extracted folder. The folder contains `loglens.py`.
 
-If you see a "file not found" error, reinstall Python and try again. If the software complains about the CSV, there might be something wrong with your system. If none of this works, open a public GitHub issue and attach your entire original CSV so the team can investigate. Please do not waste the maintainers' time with problems caused by skipped steps.
+A ZIP download may add `-main` to the folder name. Use the folder that contains `loglens.py`, whatever the folder is called.
+
+## 2. Check Python
+
+```bash
+python --version
+```
+
+You need Python 3.10 or a newer 3.x release. If the shell cannot find `python`, try:
+
+```bash
+python3 --version
+```
+
+```bash
+py --version
+```
+
+Use whichever command reports Python 3.10 or newer in the steps below. The examples use `python`. The launcher name is not the same on every computer. The rest of this procedure is the same after you choose the command that works.
+
+## 3. Run the sample
+
+The sample file `data/sample_logs.csv` has six records: two `INFO`, two `WARN`, and two `ERROR`.
+
+Count the error records:
+
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+Expected output:
+
+```text
+Records matching ERROR: 2
+```
+
+Count every record:
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+Show the options the script accepts:
+
+```bash
+python loglens.py --help
+```
+
+## 4. Count records in your own file
+
+```bash
+python loglens.py --file path/to/your-log.csv --level ERROR
+```
+
+- Replace `path/to/your-log.csv` with the path to your CSV. The path may be relative to the repository root, or it may be a full path.
+- `--file` is required.
+- `--level` is optional. The only accepted values are `INFO`, `WARN`, and `ERROR`. Omit `--level` to count every record.
+- Type the level in uppercase. The value `error` is rejected.
+
+The header must include `timestamp`, `level`, and `message`. LogLens does not accept `date`, `severity`, or `details` in place of those names. It prints one line and leaves the CSV unchanged.
+
+## 5. Fix common problems
+
+Match the message in the terminal to one case below.
+
+### The shell cannot find `python`
+
+Try `python3` or `py`, as described in [Check Python](#2-check-python). A missing log file is not a reason to reinstall Python.
+
+### `error: File not found:`
+
+The path after `--file` does not name a file LogLens can open. Check the spelling, confirm that the terminal is in the repository root, and try the sample path `data/sample_logs.csv`. Reinstalling Python does not create the missing file.
+
+### `error: Cannot read file:`
+
+The file exists, but this account is not allowed to read it. Choose a file you are allowed to open.
+
+### `error: the following arguments are required: --file`
+
+The command named a CSV without `--file`. Put `--file` before the path:
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+### `error: CSV must contain timestamp, level, and message columns`
+
+The header does not include those three names. Rename the header cells to `timestamp`, `level`, and `message`. LogLens will not repair the file.
+
+### `invalid choice` for `--level`
+
+Use `INFO`, `WARN`, or `ERROR`. Lowercase values and other words are rejected. Omit `--level` to count all records.
+
+## Ask for help
+
+If those checks do not fix the run, report the problem with three items:
+
+- the command you ran, with any private part of a path removed
+- the exact error text
+- a few rows you composed that use the same header and level values
+
+Do not attach an original log to a public issue or any other public post. A log from a work or personal system can contain private information. A description and a sanitized example are enough.
